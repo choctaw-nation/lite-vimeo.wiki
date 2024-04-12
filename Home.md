@@ -33,21 +33,45 @@ After install, import into your project:
 import '@choctawnationofoklahoma/lite-vimeo';
 ```
 
-## Basic Usage
+## Attributes
+
+The web component allows certain attributes to be give a little additional
+flexibility.
+
+| Name                | Description                                                                 | Default  |
+| ------------------- | --------------------------------------------------------------------------- | -------- |
+| `videoid`*           | The Vimeo videoid (required)                                                          | ``       |
+| `videotitle`        | The title of the video                                                      | `Video`  |
+| `videoplay`         | The title of the play button (for translation)                              | `Play`   |
+| `autoload`          | Use Intersection Observer to load iframe when scrolled into view            | `false`  |
+| `autoplay`          | Video attempts to play automatically if auto-load set and browser allows it | `false`  |
+| `start`             | Set the point at which the video should start, in seconds                   | `0`      |
+| `unlisted`          | An attribute flag whose existence declares the videoid as unlisted          |          |
+| `customPlaceholder` | A valid url to load a custom placeholder image                              | `string` |
+
+---
+
+## Basic Examples
 
 ```html
 <lite-vimeo videoid="364402896"></lite-vimeo>
 <!-- or, for unlisted videos -->
 <lite-vimeo videoid="364402896/8d5a941a12" unlisted></lite-vimeo>
+<!-- and/or, for custom placeholders -->
+<lite-vimeo
+	videoid="364402896/8d5a941a12"
+	unlisted
+	customPlaceHolder="some-url.webp"
+></lite-vimeo>
 ```
 
-## Add Video Title
+### Add Video Title
 
 ```html
 <lite-vimeo videoid="364402896" videotitle="This is a video title"></lite-vimeo>
 ```
 
-## Change "Play" for Locale</h3>
+### Change "Play" for Locale
 
 ```html
 <lite-vimeo
@@ -57,7 +81,7 @@ import '@choctawnationofoklahoma/lite-vimeo';
 ></lite-vimeo>
 ```
 
-## Style It
+### Style It
 
 Height and Width are responsive in the component.
 
@@ -73,7 +97,7 @@ Height and Width are responsive in the component.
 </div>
 ```
 
-## AutoLoad with IntersectionObserver
+### AutoLoad with IntersectionObserver
 
 Uses Intersection Observer if available to automatically load the Vimeo iframe when scrolled into view.
 
@@ -81,26 +105,11 @@ Uses Intersection Observer if available to automatically load the Vimeo iframe w
 <lite-vimeo videoid="364402896" autoload></lite-vimeo>
 ```
 
-## Auto Play (requires AutoLoad)
+### Auto Play (requires AutoLoad)
 
 ```html
 <lite-vimeo videoid="364402896" autoload autoplay></lite-vimeo>
 ```
-
-## Attributes
-
-The web component allows certain attributes to be give a little additional
-flexibility.
-
-| Name         | Description                                                                 | Default |
-| ------------ | --------------------------------------------------------------------------- | ------- |
-| `videoid`    | The Vimeo videoid                                                           | ``      |
-| `videotitle` | The title of the video                                                      | `Video` |
-| `videoplay`  | The title of the play button (for translation)                              | `Play`  |
-| `autoload`   | Use Intersection Observer to load iframe when scrolled into view            | `false` |
-| `autoplay`   | Video attempts to play automatically if auto-load set and browser allows it | `false` |
-| `start`      | Set the point at which the video should start, in seconds                   | `0`     |
-| `unlisted`   | An attribute flag whose existence declares the videoid as unlisted          |         |
 
 ---
 
