@@ -40,7 +40,7 @@ flexibility.
 
 | Name                | Description                                                                 | Default  |
 | ------------------- | --------------------------------------------------------------------------- | -------- |
-| `videoid`*           | The Vimeo videoid (required)                                                          | ``       |
+| `videoid`*           | The Vimeo videoid (required)                                               | ``       |
 | `videotitle`        | The title of the video                                                      | `Video`  |
 | `videoplay`         | The title of the play button (for translation)                              | `Play`   |
 | `autoload`          | Use Intersection Observer to load iframe when scrolled into view            | `false`  |
@@ -48,6 +48,7 @@ flexibility.
 | `start`             | Set the point at which the video should start, in seconds                   | `0`      |
 | `unlisted`          | An attribute flag whose existence declares the videoid as unlisted          |          |
 | `customPlaceholder` | A valid url to load a custom placeholder image                              | `string` |
+| `enabletracking`    | An opt-in attribute flag to allow Vimeo's tracking                          |
 
 ---
 
@@ -109,6 +110,11 @@ Uses Intersection Observer if available to automatically load the Vimeo iframe w
 
 ```html
 <lite-vimeo videoid="364402896" autoload autoplay></lite-vimeo>
+```
+
+### Enable Tracking
+```html
+<lite-vimeo videoid="364402896" enabletracking></lite-vimeo>
 ```
 
 ---
